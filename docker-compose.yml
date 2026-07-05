@@ -1,0 +1,38 @@
+services:
+
+  postgres:
+    image: postgres:16
+    container_name: virtual-card-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: virtual_card_db
+      POSTGRES_USER: app_user
+      POSTGRES_PASSWORD: sathvik123
+
+    ports:
+      - "5433:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+
+  app:
+    build: .
+    container_name: virtual-card-app
+    restart: unless-stopped
+
+    depends_on:
+      - postgres
+
+    ports:
+      - "8080:8080"
+
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/virtual_card_db
+      SPRING_DATASOURCE_USERNAME: app_user
+      SPRING_DATASOURCE_PASSWORD: sathvik123
+
+
+volumes:
+  postgres_data:
